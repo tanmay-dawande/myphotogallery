@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Gallery - Optimized Unlimited Storage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0d2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(13, 13, 13, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #ff00ff;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                inset 0 0 20px rgba(255, 0, 255, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00ffff; }
+            to { text-shadow: 0 0 30px #00ffff, 0 0 40px #00ffff; }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ff00ff;
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .error-message {
+            color: #ff4444;
+            margin-top: 15px;
+            text-shadow: 0 0 5px #ff4444;
+            display: none;
+        }
+
+        /* Gallery Page Styles */
+        .gallery-container {
+            display: none;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #ff4444, #ff0088);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+        }
+
+        .upload-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #00ffff;
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .upload-title {
+            color: #00ffff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .upload-form {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 20px;
+            background: linear-gradient(45deg, #ff00ff, #8000ff);
+            color: white;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 255, 0.3);
+        }
+
+        .form-input {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .upload-btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .compression-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quality-control {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ff00ff;
+        }
+
+        .quality-control label {
+            color: #ff00ff;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .quality-slider {
+            width: 100%;
+            margin-top: 5px;
+            accent-color: #00ffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .photo-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            border-color: #ff00ff;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 0, 255, 0.3);
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .photo-card:hover::before {
+            opacity: 1;
+        }
+
+        .photo-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+
+        .photo-card:hover .photo-image {
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .photo-info {
+            padding: 20px;
+        }
+
+        .photo-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .photo-description {
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+            background: linear-gradient(45deg, #ff6666, #ee0000);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-photos {
+            text-align: center;
+            color: #666;
+            font-size: 1.5rem;
+            margin-top: 60px;
+            opacity: 0.7;
+        }
+
+        .storage-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ffff;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        .storage-management {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .storage-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .optimize-btn {
+            background: linear-gradient(45deg, #ffaa00, #ff6600);
+            color: black;
+        }
+
+        .backup-btn {
+            background: linear-gradient(45deg, #0088ff, #0066cc);
+            color: white;
+        }
+
+        .clear-btn {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            color: white;
+        }
+
+        .storage-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .upload-section {
+                padding: 20px;
+                margin: 20px 10px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 10px;
+            }
+
+            .compression-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1 class="login-title">NEON GALLERY</h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">Enter Gallery</button>
+                <div class="error-message" id="errorMessage">Invalid credentials! Please try again.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div class="gallery-container" id="galleryPage">
+        <div class="header">
+            <h1 class="main-title">NEON PHOTO GALLERY</h1>
+            <p class="subtitle">Enhanced Storage • Persistent Memory • Optimized Compression</p>
+            <div class="storage-info" id="storageInfo">Loading gallery...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="storageProgress"></div>
+            </div>
+            <div class="storage-management">
+                <button class="storage-btn optimize-btn" onclick="optimizeStorage()">Optimize Storage</button>
+                <button class="storage-btn backup-btn" onclick="exportGallery()">Export Backup</button>
+                <button class="storage-btn clear-btn" onclick="clearAllPhotos()">Clear All</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <h2 class="upload-title">UPLOAD NEW MEMORY</h2>
+            <form class="upload-form" id="uploadForm">
+                <div class="compression-controls">
+                    <div class="quality-control">
+                        <label>Image Quality: <span id="qualityValue">80%</span></label>
+                        <input type="range" class="quality-slider" id="qualitySlider" min="10" max="100" value="80">
+                        <small style="color: #888;">Lower = smaller file size</small>
+                    </div>
+                    <div class="quality-control">
+                        <label>Max Dimensions: <span id="sizeValue">1920px</span></label>
+                        <input type="range" class="quality-slider" id="sizeSlider" min="480" max="2560" step="160" value="1920">
+                        <small style="color: #888;">Smaller = less storage used</small>
+                    </div>
+                </div>
+                <div class="file-input-wrapper">
+                    <input type="file" class="file-input" id="photoFile" accept="image/*" required>
+                    <label for="photoFile" class="file-input-label">
+                        Choose Photo File
+                    </label>
+                </div>
+                <input type="text" class="form-input" id="photoName" placeholder="Photo Name" required>
+                <textarea class="form-input form-textarea" id="photoDescription" placeholder="Photo Description" required></textarea>
+                <button type="submit" class="upload-btn">Upload to Gallery</button>
+            </form>
+        </div>
+
+        <div class="gallery-grid" id="photoGrid">
+            <div class="no-photos">No photos uploaded yet. Start creating your neon memories!</div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced IndexedDB storage system with multi-layer persistence
+        let photoDatabase = [];
+        let isLoggedIn = false;
+        let db = null;
+        
+        const DB_NAME = 'NeonGalleryDB';
+        const DB_VERSION = 1;
+        const PHOTO_STORE = 'photos';
+        const SETTINGS_STORE = 'settings';
+        
+        const STORAGE_KEYS = {
+            photos: 'neonGallery_photos_v3',
+            backup1: 'neonGallery_backup1_v3',
+            backup2: 'neonGallery_backup2_v3',
+            metadata: 'neonGallery_meta_v3',
+            login: 'neonGallery_login_v3'
+        };
+
+        // Login credentials
+        const VALID_USERNAME = 'TanmaykiGallery';
+        const VALID_PASSWORD = 'Tanmaykimemories';
+
+        // Storage optimization settings
+        const STORAGE_SETTINGS = {
+            maxPhotosPerChunk: 50,
+            compressionQuality: 0.8,
+            maxDimensions: 1920,
+            enableBackups: true,
+            autoOptimize: true
+        };
+
+        // Initialize IndexedDB
+        function initIndexedDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                
+                request.onerror = () => {
+                    console.error('IndexedDB failed to open');
+                    reject(request.error);
+                };
+                
+                request.onsuccess = () => {
+                    db = request.result;
+                    console.log('IndexedDB opened successfully');
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = (event) => {
+                    db = event.target.result;
+                    console.log('IndexedDB upgrade needed');
+                    
+                    // Create photos store
+                    if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                        const photoStore = db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+                        photoStore.createIndex('uploadDate', 'uploadDate', { unique: false });
+                        photoStore.createIndex('name', 'name', { unique: false });
+                    }
+                    
+                    // Create settings store
+                    if (!db.objectStoreNames.contains(SETTINGS_STORE)) {
+                        db.createObjectStore(SETTINGS_STORE, { keyPath: 'key' });
+                    }
+                };
+            });
+        }
+
+        // Enhanced storage functions using IndexedDB
+        async function savePhotosToStorage() {
+            if (!db) {
+                console.warn('IndexedDB not available, falling back to localStorage');
+                return savePhotosToLocalStorage();
+            }
+            
+            try {
+                const transaction = db.transaction([PHOTO_STORE], 'readwrite');
+                const store = transaction.objectStore(PHOTO_STORE);
+                
+                // Clear existing photos
+                await new Promise((resolve, reject) => {
+                    const clearRequest = store.clear();
+                    clearRequest.onsuccess = () => resolve();
+                    clearRequest.onerror = () => reject(clearRequest.error);
+                });
+                
+                // Add all photos
+                for (const photo of photoDatabase) {
+                    await new Promise((resolve, reject) => {
+                        const addRequest = store.add(photo);
+                        addRequest.onsuccess = () => resolve();
+                        addRequest.onerror = () => reject(addRequest.error);
+                    });
+                }
+                
+                // Save metadata
+                await saveSettings('metadata', {
+                    totalPhotos: photoDatabase.length,
+                    lastUpdate: Date.now(),
+                    version: '3.0',
+                    storageType: 'IndexedDB'
+                });
+                
+                console.log(`Saved ${photoDatabase.length} photos to IndexedDB`);
+                updateStorageInfo();
+                return true;
+                
+            } catch (error) {
+                console.error('IndexedDB save failed:', error);
+                return savePhotosToLocalStorage(); // Fallback
+            }
+        }
+
+        async function loadPhotosFromStorage() {
+            if (!db) {
+                console.warn('IndexedDB not available, falling back to localStorage');
+                return loadPhotosFromLocalStorage();
+            }
+            
+            try {
+                const transaction = db.transaction([PHOTO_STORE], 'readonly');
+                const store = transaction.objectStore(PHOTO_STORE);
+                
+                return new Promise((resolve) => {
+                    const request = store.getAll();
+                    request.onsuccess = () => {
+                        photoDatabase = request.result || [];
+                        console.log(`Loaded ${photoDatabase.length} photos from IndexedDB`);
+                        resolve(true);
+                    };
+                    
+                    request.onerror = () => {
+                        console.error('Failed to load from IndexedDB, trying localStorage');
+                        resolve(loadPhotosFromLocalStorage());
+                    };
+                });
+                
+            } catch (error) {
+                console.error('IndexedDB load failed:', error);
+                return loadPhotosFromLocalStorage(); // Fallback
+            }
+        }
+
+        async function saveSettings(key, value) {
+            if (!db) return;
+            
+            try {
+                const transaction = db.transaction([SETTINGS_STORE], 'readwrite');
+                const store = transaction.objectStore(SETTINGS_STORE);
+                return new Promise((resolve, reject) => {
+                    const request = store.put({ key, value, timestamp: Date.now() });
+                    request.onsuccess = () => resolve();
+                    request.onerror = () => reject(request.error);
+                });
+            } catch (error) {
+                console.warn('Failed to save settings:', error);
+            }
+        }
+
+        async function getSettings(key) {
+            if (!db) return null;
+            
+            try {
+                const transaction = db.transaction([SETTINGS_STORE], 'readonly');
+                const store = transaction.objectStore(SETTINGS_STORE);
+                
+                return new Promise((resolve) => {
+                    const request = store.get(key);
+                    request.onsuccess = () => {
+                        resolve(request.result ? request.result.value : null);
+                    };
+                    request.onerror = () => resolve(null);
+                });
+            } catch (error) {
+                return null;
+            }
+        }
+
+        // Calculate storage usage for IndexedDB
+        async function calculateStorageUsage() {
+            if (!navigator.storage || !navigator.storage.estimate) {
+                return { used: 0, quota: 0, percentage: 0 };
+            }
+            
+            try {
+                const estimate = await navigator.storage.estimate();
+                const used = estimate.usage || 0;
+                const quota = estimate.quota || 0;
+                const percentage = quota > 0 ? (used / quota) * 100 : 0;
+                
+                return {
+                    used: Math.round(used / (1024 * 1024)), // MB
+                    quota: Math.round(quota / (1024 * 1024)), // MB
+                    percentage: Math.round(percentage)
+                };
+            } catch (error) {
+                console.warn('Storage estimation not available');
+                return { used: 0, quota: 0, percentage: 0 };
+            }
+        }
+
+        // Fallback localStorage functions
+        function savePhotosToLocalStorage() {
+            try {
+                const chunks = chunkArray(photoDatabase, STORAGE_SETTINGS.maxPhotosPerChunk);
+                let totalSaved = 0;
+
+                // Save metadata first
+                const metadata = {
+                    totalPhotos: photoDatabase.length,
+                    chunks: chunks.length,
+                    lastUpdate: Date.now(),
+                    version: '3.0',
+                    storageType: 'localStorage'
+                };
+                localStorage.setItem(STORAGE_KEYS.metadata, JSON.stringify(metadata));
+
+                // Save chunks with error handling
+                chunks.forEach((chunk, index) => {
+                    try {
+                        const chunkKey = `${STORAGE_KEYS.photos}_chunk_${index}`;
+                        localStorage.setItem(chunkKey, JSON.stringify(chunk));
+                        totalSaved += chunk.length;
+                    } catch (chunkError) {
+                        console.warn(`Failed to save chunk ${index}:`, chunkError);
+                    }
+                });
+
+                console.log(`Saved ${totalSaved}/${photoDatabase.length} photos to localStorage (fallback)`);
+                updateStorageInfo();
+                return totalSaved === photoDatabase.length;
+
+            } catch (error) {
+                console.error('localStorage save failed:', error);
+                return false;
+            }
+        }
+
+        function loadPhotosFromLocalStorage() {
+            try {
+                // Try to load from new format first
+                const metadataStr = localStorage.getItem(STORAGE_KEYS.metadata);
+                if (metadataStr) {
+                    const metadata = JSON.parse(metadataStr);
+                    const loadedPhotos = [];
+
+                    // Load all chunks
+                    for (let i = 0; i < metadata.chunks; i++) {
+                        try {
+                            const chunkKey = `${STORAGE_KEYS.photos}_chunk_${i}`;
+                            const chunkStr = localStorage.getItem(chunkKey);
+                            if (chunkStr) {
+                                const chunk = JSON.parse(chunkStr);
+                                loadedPhotos.push(...chunk);
+                            }
+                        } catch (chunkError) {
+                            console.warn(`Failed to load chunk ${i}:`, chunkError);
+                        }
+                    }
+
+                    if (loadedPhotos.length > 0) {
+                        photoDatabase = loadedPhotos;
+                        console.log(`Loaded ${photoDatabase.length} photos from localStorage`);
+                        return true;
+                    }
+                }
+
+                // Try legacy format
+                const legacyData = localStorage.getItem('neonGalleryPhotos');
+                if (legacyData) {
+                    const parsed = JSON.parse(legacyData);
+                    if (Array.isArray(parsed)) {
+                        photoDatabase = parsed;
+                        console.log(`Loaded ${photoDatabase.length} photos from legacy localStorage`);
+                        return true;
+                    }
+                }
+
+                photoDatabase = [];
+                return true;
+
+            } catch (error) {
+                console.error('localStorage load failed:', error);
+                photoDatabase = [];
+                return false;
+            }
+        }
+
+        function createBackup() {
+            try {
+                const backupData = {
+                    photos: photoDatabase.slice(0, 25), // Limit backup size
+                    timestamp: Date.now(),
+                    count: photoDatabase.length
+                };
+                
+                // Rotate backups
+                const backup1 = localStorage.getItem(STORAGE_KEYS.backup1);
+                if (backup1) {
+                    localStorage.setItem(STORAGE_KEYS.backup2, backup1);
+                }
+                localStorage.setItem(STORAGE_KEYS.backup1, JSON.stringify(backupData));
+                
+                console.log('Backup created successfully');
+            } catch (error) {
+                console.warn('Failed to create backup:', error);
+            }
+        }
+
+        function restoreFromBackup() {
+            try {
+                const backup1 = localStorage.getItem(STORAGE_KEYS.backup1);
+                const backup2 = localStorage.getItem(STORAGE_KEYS.backup2);
+                
+                const backupToRestore = backup1 || backup2;
+                if (backupToRestore) {
+                    const backupData = JSON.parse(backupToRestore);
+                    photoDatabase = backupData.photos || [];
+                    console.log(`Restored ${photoDatabase.length} photos from backup`);
+                    return true;
+                }
+                
+                photoDatabase = [];
+                return false;
+            } catch (error) {
+                console.error('Failed to restore from backup:', error);
+                photoDatabase = [];
+                return false;
+            }
+        }
+
+        async function optimizeStorage() {
+            if (photoDatabase.length === 0) {
+                alert('No photos to optimize!');
+                return;
+            }
+
+            const originalCount = photoDatabase.length;
+            let optimized = 0;
+            let spaceSaved = 0;
+
+            // Show progress
+            const optimizeBtn = document.querySelector('.optimize-btn');
+            const originalText = optimizeBtn.textContent;
+            optimizeBtn.textContent = 'Optimizing...';
+            optimizeBtn.disabled = true;
+
+            try {
+                // Process photos in batches for better performance
+                const batchSize = 10;
+                for (let i = 0; i < photoDatabase.length; i += batchSize) {
+                    const batch = photoDatabase.slice(i, i + batchSize);
+                    
+                    for (let j = 0; j < batch.length; j++) {
+                        const photo = batch[j];
+                        if (photo.imageData && photo.imageData.length > 500000) { // 500KB threshold
+                            const originalSize = photo.imageData.length;
+                            const compressed = await compressImageAsync(photo.imageData, 0.7, 1920);
+                            
+                            if (compressed && compressed.length < originalSize) {
+                                const actualIndex = i + j;
+                                photoDatabase[actualIndex] = { 
+                                    ...photo, 
+                                    imageData: compressed, 
+                                    optimized: true,
+                                    originalSize: originalSize,
+                                    compressedSize: compressed.length
+                                };
+                                optimized++;
+                                spaceSaved += (originalSize - compressed.length);
+                            }
+                        }
+                    }
+                    
+                    // Update progress
+                    const progress = Math.round(((i + batchSize) / photoDatabase.length) * 100);
+                    optimizeBtn.textContent = `Optimizing... ${progress}%`;
+                }
+
+                const saveSuccess = await savePhotosToStorage();
+                if (saveSuccess) {
+                    displayPhotos();
+                    const spaceSavedMB = Math.round((spaceSaved / (1024 * 1024)) * 100) / 100;
+                    alert(`Optimization complete!\nProcessed: ${originalCount} photos\nOptimized: ${optimized} photos\nSpace saved: ${spaceSavedMB}MB`);
+                } else {
+                    alert('Optimization completed but some photos may not be saved properly.');
+                }
+
+            } catch (error) {
+                console.error('Optimization failed:', error);
+                alert('Optimization had issues. Please try again.');
+            } finally {
+                optimizeBtn.textContent = originalText;
+                optimizeBtn.disabled = false;
+            }
+        }
+
+        async function exportGallery() {
+            if (photoDatabase.length === 0) {
+                alert('No photos to export!');
+                return;
+            }
+
+            try {
+                const storageStats = await calculateStorageUsage();
+                const exportData = {
+                    gallery: photoDatabase,
+                    metadata: {
+                        exportDate: new Date().toISOString(),
+                        totalPhotos: photoDatabase.length,
+                        version: '3.0',
+                        storageType: 'IndexedDB Enhanced',
+                        totalSizeMB: storageStats.used || 'Unknown'
+                    }
+                };
+
+                const dataBlob = new Blob([JSON.stringify(exportData, null, 2)], {
+                    type: 'application/json'
+                });
+
+                const url = URL.createObjectURL(dataBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `neon-gallery-backup-enhanced-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                const sizeMB = Math.round((dataBlob.size / (1024 * 1024)) * 100) / 100;
+                alert(`Gallery exported successfully! (${sizeMB}MB)\nSave this file to restore your photos later.`);
+            } catch (error) {
+                console.error('Export failed:', error);
+                alert('Export failed. Please try optimizing storage first.');
+            }
+        }
+
+        async function clearAllPhotos() {
+            if (photoDatabase.length === 0) {
+                alert('Gallery is already empty!');
+                return;
+            }
+
+            if (confirm(`WARNING: This will permanently delete ALL ${photoDatabase.length} photos. Are you sure?`)) {
+                if (confirm('This action CANNOT be undone. All your neon memories will be lost forever. Continue?')) {
+                    try {
+                        // Clear IndexedDB if available
+                        if (db) {
+                            const transaction = db.transaction([PHOTO_STORE, SETTINGS_STORE], 'readwrite');
+                            await new Promise((resolve, reject) => {
+                                const photosClear = transaction.objectStore(PHOTO_STORE).clear();
+                                photosClear.onsuccess = resolve;
+                                photosClear.onerror = reject;
+                            });
+                            await new Promise((resolve, reject) => {
+                                const settingsClear = transaction.objectStore(SETTINGS_STORE).clear();
+                                settingsClear.onsuccess = resolve;
+                                settingsClear.onerror = reject;
+                            });
+                        }
+                        
+                        // Clear localStorage fallback
+                        Object.values(STORAGE_KEYS).forEach(key => {
+                            try {
+                                localStorage.removeItem(key);
+                            } catch (error) {
+                                console.warn('Failed to clear key:', key);
+                            }
+                        });
+
+                        // Clear chunks
+                        for (let i = 0; i < 50; i++) {
+                            try {
+                                localStorage.removeItem(`${STORAGE_KEYS.photos}_chunk_${i}`);
+                            } catch (error) {
+                                // Ignore errors when clearing non-existent chunks
+                            }
+                        }
+
+                        photoDatabase = [];
+                        displayPhotos();
+                        updateStorageInfo();
+                        alert('All photos have been permanently deleted. Enhanced storage cleared.');
+                        
+                    } catch (error) {
+                        console.error('Clear all failed:', error);
+                        alert('Some data may not have been cleared. Please refresh and try again.');
+                    }
+                }
+            }
+        }
+
+        // FIXED DELETE FUNCTION
+        async function deletePhoto(photoId) {
+            console.log('Delete called for photo ID:', photoId);
+            
+            // Find the photo first
+            const photo = photoDatabase.find(p => p.id === photoId);
+            if (!photo) {
+                console.error('Photo not found with ID:', photoId);
+                alert('Error: Photo not found. Please refresh the page.');
+                return;
+            }
+            
+            const photoName = photo.name;
+            
+            if (confirm(`Are you sure you want to permanently delete "${photoName}"?`)) {
+                try {
+                    // Remove from array
+                    const originalLength = photoDatabase.length;
+                    photoDatabase = photoDatabase.filter(p => p.id !== photoId);
+                    
+                    if (photoDatabase.length === originalLength) {
+                        throw new Error('Failed to remove photo from array');
+                    }
+                    
+                    // Delete from IndexedDB if available
+                    if (db) {
+                        try {
+                            const transaction = db.transaction([PHOTO_STORE], 'readwrite');
+                            const store = transaction.objectStore(PHOTO_STORE);
+                            await new Promise((resolve, reject) => {
+                                const deleteRequest = store.delete(photoId);
+                                deleteRequest.onsuccess = () => resolve();
+                                deleteRequest.onerror = () => reject(deleteRequest.error);
+                            });
+                            console.log('Photo deleted from IndexedDB');
+                        } catch (dbError) {
+                            console.warn('IndexedDB delete failed, continuing with localStorage save:', dbError);
+                        }
+                    }
+                    
+                    // Save updated array to storage
+                    await savePhotosToStorage();
+                    
+                    // Update display
+                    displayPhotos();
+                    updateStorageInfo();
+                    
+                    console.log(`Photo "${photoName}" deleted successfully`);
+                    
+                    // Show success feedback
+                    const toast = document.createElement('div');
+                    toast.innerHTML = `Photo "${photoName}" deleted successfully!`;
+                    toast.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(45deg, #ff4444, #cc0000);
+                        color: white;
+                        padding: 15px 20px;
+                        border-radius: 10px;
+                        z-index: 10000;
+                        font-weight: bold;
+                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                    `;
+                    document.body.appendChild(toast);
+                    setTimeout(() => document.body.removeChild(toast), 3000);
+                    
+                } catch (error) {
+                    console.error('Delete error:', error);
+                    alert('Error: Could not delete photo. Please try again or refresh the page.');
+                }
+            }
+        }
+
+        // Image compression utilities
+        function compressImageAsync(base64String, quality, maxDimensions) {
+            return new Promise((resolve, reject) => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    
+                    img.onload = function() {
+                        let { width, height } = this;
+                        
+                        // Resize if needed
+                        if (width > maxDimensions || height > maxDimensions) {
+                            if (width > height) {
+                                height = (height * maxDimensions) / width;
+                                width = maxDimensions;
+                            } else {
+                                width = (width * maxDimensions) / height;
+                                height = maxDimensions;
+                            }
+                        }
+                        
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        const compressed = canvas.toDataURL('image/jpeg', quality);
+                        resolve(compressed);
+                    };
+                    
+                    img.onerror = () => reject(new Error('Image load failed'));
+                    img.src = base64String;
+                    
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        function chunkArray(array, chunkSize) {
+            const chunks = [];
+            for (let i = 0; i < array.length; i += chunkSize) {
+                chunks.push(array.slice(i, i + chunkSize));
+            }
+            return chunks;
+        }
+
+        async function updateStorageInfo() {
+            const storageInfo = document.getElementById('storageInfo');
+            const progressBar = document.getElementById('storageProgress');
+            
+            if (!storageInfo || !progressBar) return;
+            
+            const photoCount = photoDatabase.length;
+            
+            if (photoCount === 0) {
+                storageInfo.innerHTML = 'Gallery Status: Empty - Ready for unlimited memories - <span style="color: #00ff00">IndexedDB Enhanced Storage Active</span>';
+                progressBar.style.width = '0%';
+                return;
+            }
+            
+            try {
+                // Get actual storage usage if available
+                const storageStats = await calculateStorageUsage();
+                
+                if (storageStats.quota > 0) {
+                    const usagePercentage = storageStats.percentage;
+                    const usedMB = storageStats.used;
+                    const quotaMB = storageStats.quota;
+                    
+                    progressBar.style.width = `${Math.min(usagePercentage, 100)}%`;
+                    
+                    let statusColor = '#00ffff';
+                    let statusText = 'Optimal';
+                    
+                    if (usagePercentage > 80) {
+                        statusColor = '#ff4444';
+                        statusText = 'High Usage';
+                    } else if (usagePercentage > 60) {
+                        statusColor = '#ffaa00';
+                        statusText = 'Moderate Usage';
+                    }
+                    
+                    storageInfo.innerHTML = `
+                        Gallery Status: ${photoCount} photos - ${usedMB}MB used of ${quotaMB}MB available - 
+                        <span style="color: ${statusColor}">${statusText}</span> - 
+                        <span style="color: #00ff00">IndexedDB Enhanced Storage</span>
+                    `;
+                    
+                    // Auto-optimize warning for high usage
+                    if (usagePercentage > 85) {
+                        setTimeout(() => {
+                            if (confirm('Storage usage high! Optimize now to free up space?')) {
+                                optimizeStorage();
+                            }
+                        }, 2000);
+                    }
+                    
+                } else {
+                    // Fallback display when storage estimation isn't available
+                    storageInfo.innerHTML = `
+                        Gallery Status: ${photoCount} photos stored - 
+                        <span style="color: #00ff00">IndexedDB Enhanced Storage Active</span> - 
+                        Multi-GB Capacity Available
+                    `;
+                    progressBar.style.width = Math.min(photoCount * 2, 100) + '%';
+                }
+                
+            } catch (error) {
+                storageInfo.innerHTML = `Gallery Status: ${photoCount} photos stored - Enhanced Storage Active`;
+                progressBar.style.width = '50%';
+            }
+        }
+
+        // Login state management
+        async function saveLoginState() {
+            const loginState = {
+                loggedIn: true,
+                timestamp: Date.now()
+            };
+            
+            try {
+                if (db) {
+                    await saveSettings('loginState', loginState);
+                } else {
+                    localStorage.setItem(STORAGE_KEYS.login, JSON.stringify(loginState));
+                }
+            } catch (error) {
+                console.warn('Could not save login state:', error);
+            }
+        }
+
+        async function loadLoginState() {
+            try {
+                if (db) {
+                    const loginData = await getSettings('loginState');
+                    if (loginData) {
+                        const hoursSinceLogin = (Date.now() - loginData.timestamp) / (1000 * 60 * 60);
+                        return loginData.loggedIn && hoursSinceLogin < 24;
+                    }
+                }
+                
+                // Fallback to localStorage
+                const loginData = localStorage.getItem(STORAGE_KEYS.login);
+                if (loginData) {
+                    const parsed = JSON.parse(loginData);
+                    const hoursSinceLogin = (Date.now() - parsed.timestamp) / (1000 * 60 * 60);
+                    return parsed.loggedIn && hoursSinceLogin < 24;
+                }
+                return false;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function clearLoginState() {
+            try {
+                if (db) {
+                    await saveSettings('loginState', { loggedIn: false, timestamp: Date.now() });
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.login);
+                }
+            } catch (error) {
+                console.warn('Could not clear login state:', error);
+            }
+        }
+
+        // Background particles animation
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            if (!bgAnimation) return;
+            
+            bgAnimation.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                const colors = ['#00ffff', '#ff00ff', '#ffff00', '#00ff00', '#ff0080'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                bgAnimation.appendChild(particle);
+            }
+        }
+
+        // Enhanced app initialization with IndexedDB
+        async function initializeApp() {
+            console.log('Initializing Enhanced Neon Gallery v3.0 with IndexedDB...');
+            
+            createParticles();
+            initializeCompressionControls();
+            
+            try {
+                // Initialize IndexedDB first
+                await initIndexedDB();
+                console.log('IndexedDB initialized successfully');
+                
+                // Load photos from IndexedDB
+                await loadPhotosFromStorage();
+                console.log(`Loaded ${photoDatabase.length} photos from enhanced storage`);
+                
+            } catch (error) {
+                console.warn('IndexedDB initialization failed, using localStorage fallback:', error);
+                // Fallback to localStorage
+                loadPhotosFromLocalStorage();
+            }
+            
+            // Check login state
+            const wasLoggedIn = await loadLoginState();
+            if (wasLoggedIn) {
+                isLoggedIn = true;
+                showGallery();
+            }
+            
+            // Setup auto-save intervals with better error handling
+            setInterval(async () => {
+                if (isLoggedIn && photoDatabase.length > 0) {
+                    try {
+                        await savePhotosToStorage();
+                    } catch (error) {
+                        console.warn('Auto-save failed:', error);
+                    }
+                }
+            }, 30000); // Auto-save every 30 seconds
+            
+            console.log('Enhanced app initialized with IndexedDB support');
+        }
+
+        function initializeCompressionControls() {
+            const qualitySlider = document.getElementById('qualitySlider');
+            const sizeSlider = document.getElementById('sizeSlider');
+            const qualityValue = document.getElementById('qualityValue');
+            const sizeValue = document.getElementById('sizeValue');
+
+            if (qualitySlider && qualityValue) {
+                qualitySlider.addEventListener('input', (e) => {
+                    const value = e.target.value;
+                    qualityValue.textContent = value + '%';
+                    STORAGE_SETTINGS.compressionQuality = value / 100;
+                });
+            }
+
+            if (sizeSlider && sizeValue) {
+                sizeSlider.addEventListener('input', (e) => {
+                    const value = e.target.value;
+                    sizeValue.textContent = value + 'px';
+                    STORAGE_SETTINGS.maxDimensions = parseInt(value);
+                });
+            }
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                isLoggedIn = true;
+                saveLoginState();
+                showGallery();
+            } else {
+                showError();
+            }
+        });
+
+        function showError() {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.style.display = 'block';
+            
+            const loginBox = document.querySelector('.login-box');
+            loginBox.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                loginBox.style.animation = '';
+                errorMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function showGallery() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('galleryPage').style.display = 'block';
+            
+            // Ensure photos are loaded and displayed
+            loadPhotosFromStorage().then(() => {
+                displayPhotos();
+                updateStorageInfo();
+            });
+        }
+
+        async function logout() {
+            // Save photos before logout
+            await savePhotosToStorage();
+            
+            isLoggedIn = false;
+            await clearLoginState();
+            
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('galleryPage').style.display = 'none';
+            
+            // Clear login form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            console.log('Logged out. Photos preserved in enhanced storage:', photoDatabase.length);
+        }
+
+        // Enhanced photo upload handler with IndexedDB
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('photoFile');
+            const name = document.getElementById('photoName').value.trim();
+            const description = document.getElementById('photoDescription').value.trim();
+            
+            if (!name || !description) {
+                alert('Please fill in both name and description.');
+                return;
+            }
+            
+            if (fileInput.files[0]) {
+                const file = fileInput.files[0];
+                const maxSize = 50 * 1024 * 1024; // Increased to 50MB for IndexedDB
+                
+                if (file.size > maxSize) {
+                    alert('File too large! Please choose a file smaller than 50MB.');
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select a valid image file.');
+                    return;
+                }
+                
+                // Show upload progress
+                const uploadBtn = document.querySelector('.upload-btn');
+                const originalText = uploadBtn.textContent;
+                uploadBtn.textContent = 'Processing Large File...';
+                uploadBtn.disabled = true;
+                
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    try {
+                        let imageData = e.target.result;
+                        
+                        // Apply compression settings only if needed (IndexedDB can handle larger files)
+                        const quality = STORAGE_SETTINGS.compressionQuality;
+                        const maxDim = STORAGE_SETTINGS.maxDimensions;
+                        
+                        // Compress only if file is very large or user has set low quality
+                        if (file.size > 5 * 1024 * 1024 || quality < 0.8) { // 5MB threshold for IndexedDB
+                            uploadBtn.textContent = 'Optimizing Image...';
+                            try {
+                                const compressed = await compressImageAsync(imageData, quality, maxDim);
+                                if (compressed && compressed.length < imageData.length) {
+                                    imageData = compressed;
+                                    console.log('Large image compressed for storage efficiency');
+                                }
+                            } catch (compressionError) {
+                                console.warn('Compression failed, using original:', compressionError);
+                            }
+                        }
+                        
+                        const photoData = {
+                            id: Date.now() + Math.random(),
+                            name: name,
+                            description: description,
+                            imageData: imageData,
+                            uploadDate: new Date().toLocaleDateString(),
+                            uploadTime: new Date().toLocaleTimeString(),
+                            fileSize: file.size,
+                            fileName: file.name,
+                            compressed: imageData !== e.target.result,
+                            originalSize: e.target.result.length,
+                            finalSize: imageData.length
+                        };
+                        
+                        uploadBtn.textContent = 'Saving to Enhanced Storage...';
+                        photoDatabase.push(photoData);
+                        
+                        // Save with enhanced IndexedDB storage
+                        const saveSuccess = await savePhotosToStorage();
+                        if (saveSuccess) {
+                            // Clear form only if save was successful
+                            document.getElementById('uploadForm').reset();
+                            document.querySelector('.file-input-label').textContent = 'Choose Photo File';
+                            
+                            displayPhotos();
+                            
+                            // Success feedback with storage info
+                            const sizeSaved = Math.round((file.size / (1024 * 1024)) * 100) / 100;
+                            uploadBtn.textContent = `SAVED! (${sizeSaved}MB)`;
+                            uploadBtn.style.background = 'linear-gradient(45deg, #00ff00, #00aa00)';
+                            setTimeout(() => {
+                                uploadBtn.textContent = originalText;
+                                uploadBtn.style.background = 'linear-gradient(45deg, #00ffff, #0080ff)';
+                                uploadBtn.disabled = false;
+                            }, 3000);
+                        } else {
+                            // Remove photo if save failed
+                            photoDatabase.pop();
+                            throw new Error('Enhanced storage save failed');
+                        }
+                        
+                    } catch (error) {
+                        console.error('Upload error:', error);
+                        uploadBtn.textContent = originalText;
+                        uploadBtn.disabled = false;
+                        alert('Upload failed. The file might be too large even for enhanced storage.');
+                    }
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // File input label update
+        document.getElementById('photoFile').addEventListener('change', function(e) {
+            const label = document.querySelector('.file-input-label');
+            if (e.target.files[0]) {
+                const file = e.target.files[0];
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                label.textContent = `Selected: ${file.name} (${sizeMB}MB)`;
+            } else {
+                label.textContent = 'Choose Photo File';
+            }
+        });
+
+        function displayPhotos() {
+            const photoGrid = document.getElementById('photoGrid');
+            if (!photoGrid) return;
+            
+            if (photoDatabase.length === 0) {
+                photoGrid.innerHTML = '<div class="no-photos">No photos uploaded yet. Start creating your neon memories!</div>';
+                updateStorageInfo();
+                return;
+            }
+            
+            photoGrid.innerHTML = '';
+            
+            const sortedPhotos = [...photoDatabase].sort((a, b) => (b.id || 0) - (a.id || 0));
+            
+            sortedPhotos.forEach(photo => {
+                const photoCard = document.createElement('div');
+                photoCard.className = 'photo-card';
+                
+                const fileSizeMB = photo.fileSize ? (photo.fileSize / (1024 * 1024)).toFixed(2) + 'MB' : 'Unknown';
+                const compressionStatus = photo.compressed ? ' - Optimized' : '';
+                
+                photoCard.innerHTML = `
+                    <img src="${photo.imageData}" alt="${photo.name}" class="photo-image" loading="lazy">
+                    <div class="photo-info">
+                        <h3 class="photo-name">${photo.name}</h3>
+                        <p class="photo-description">${photo.description}</p>
+                        <div style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                            <div>Uploaded: ${photo.uploadDate} ${photo.uploadTime || ''}</div>
+                            <div>Size: ${fileSizeMB}${compressionStatus}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deletePhoto(${photo.id})">Delete Photo</button>
+                    </div>
+                `;
+                photoGrid.appendChild(photoCard);
+            });
+            
+            updateStorageInfo();
+        }
+
+        // Enhanced event listeners for IndexedDB persistence
+        document.addEventListener('DOMContentLoaded', initializeApp);
+        
+        // Multiple save triggers for maximum data persistence
+        document.addEventListener('visibilitychange', async function() {
+            if (document.hidden && photoDatabase.length > 0) {
+                try {
+                    await savePhotosToStorage();
+                } catch (error) {
+                    console.warn('Background save failed:', error);
+                }
+            }
+        });
+
+        window.addEventListener('beforeunload', async function(e) {
+            if (photoDatabase.length > 0) {
+                try {
+                    await savePhotosToStorage();
+                } catch (error) {
+                    console.warn('Unload save failed:', error);
+                }
+            }
+        });
+
+        // Enhanced keyboard shortcuts
+        document.addEventListener('keydown', async function(e) {
+            if (e.key === 'Escape' && isLoggedIn) {
+                await logout();
+            }
+            if (e.ctrlKey && e.key === 's' && isLoggedIn) {
+                e.preventDefault();
+                try {
+                    await savePhotosToStorage();
+                    alert('Gallery saved manually to enhanced storage!');
+                } catch (error) {
+                    alert('Manual save failed!');
+                }
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'O' && isLoggedIn) {
+                optimizeStorage();
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'E' && isLoggedIn) {
+                exportGallery();
+            }
+        });
+
+        // Initialize immediately if DOM is already loaded
+        if (document.readyState !== 'loading') {
+            initializeApp();
+        }
+
+        console.log('Enhanced Neon Gallery v3.0 with IndexedDB loaded successfully!');
+    </script>
+</body>
+</html>
